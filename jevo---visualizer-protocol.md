@@ -60,7 +60,7 @@ After that server may send requests in a same way:
 # server side
 Server.request(server.socks[1], 124, "Hi, client!")
 ```
-Here is an output of client:
+`socks[1]` is a socket of a client we want send a message to. Here is an output of client:
 ```
 julia> Connection.Command(124,Any["Hi, client!"])
 ```
