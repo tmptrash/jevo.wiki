@@ -13,4 +13,4 @@ Here is an output of this command:
 INFO: Slow Server created on 127.0.0.1:3030
 Server.ServerConnection(Task[],TCPSocket[],...)
 ```
-Server works in asynchronous way. It means, that you have to have some external loop, who calls [yield()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yield) or [yieldto()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yieldto) functions to supress server check new requests answer on existing and son on.
+Server works in asynchronous way. It means, that you have to have some external loop, which calls [yield()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yield) or [yieldto()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yieldto) functions to supress server check new requests answer on existing and so on.
