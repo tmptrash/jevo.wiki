@@ -8,7 +8,7 @@ include("src\\global\\ImportFolders.jl")
 using Server
 server = Server.create(ip"127.0.0.1", 3030)
 ```
-Server works in asynchronous way. It means, that you have to have some external loop, which calls [yield()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yield) or [yieldto()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yieldto) functions to supress server check new requests, answer on existing and so on. Julia console already have this code inside, so it works there from scratch. In jevo we use `Manager.run()` method for such task.
+Server works in asynchronous way. It means, that you have to have some external loop, which calls [yield()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yield) or [yieldto()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yieldto) functions to ask server check new requests, answer on existing and so on. Julia console already have this code inside. This is why this code works there from scratch there. In jevo we use `Manager.run()` method for such task.
 
 Important note here is that server creation doesn't mean it's running. For run `Server.run()` method should be used. But before we do this, we need to bind requests handler. This handler is used for catching requests sent from client to this server. This is how we may "answer" on such requests on the server side:
 ```julia
