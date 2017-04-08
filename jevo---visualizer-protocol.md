@@ -13,7 +13,11 @@ Server works in asynchronous way. It means, that you have to have some external 
 Important note here is that server creation doesn't mean it's running. For run `Server.run()` method should be used. But before we do this, we need to bind requests handler. This handler is used for catching requests sent from client to this server. This is how we may "answer" on such requests on the server side:
 ```julia
 using Event
-Event.on(server.observer, Connection.EVENT_BEFORE_RESPONSE, (sock::Base.TCPSocket, cmd::Connection.Command, ans::Connection.Answer) -> println(cmd))
+Event.on(
+  server.observer,
+  Connection.EVENT_BEFORE_RESPONSE,
+  (sock::Base.TCPSocket, cmd::Connection.Command, ans::Connection.Answer) -> println(cmd)
+)
 ```
 EVENT_BEFORE_RESPONSE constant meant reaction before server will answer to client. Connection.Command type contains request(command) unique id(Command.fn) and sent arguments(Command.args). Okay, our server is ready to answer. Let's run it:
 ```julia
