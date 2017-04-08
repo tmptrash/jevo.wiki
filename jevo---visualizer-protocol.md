@@ -21,7 +21,7 @@ Event.on(
   (sock::Base.TCPSocket, cmd::Connection.Command, ans::Connection.Answer) -> println(cmd)
 )
 ```
-EVENT_BEFORE_RESPONSE constant meant reaction before server will answer to client. Connection.Command type contains request(command) unique id(Command.fn) and sent arguments(Command.args). Okay, our server is ready to answer. Let's run it:
+`EVENT_BEFORE_RESPONSE` constant meant reaction before server will answer to client. Connection.Command type contains request(command) unique id(Command.fn) and sent arguments(Command.args). Okay, our server is ready to answer. Let's run it:
 ```julia
 # server side
 Server.run(server)
