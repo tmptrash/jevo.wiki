@@ -1,5 +1,6 @@
 > This document describes network protocol between jevo (server) and visualizer (client) applications. It helps developers write their own visualizer...
 
+## Seding requests from client to server and back
 First, i have to mention that it's based on simple [TCP](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) protocol and uses [Julia streams](https://docs.julialang.org/en/stable/manual/networking-and-streams/) inside. Take a look on [this simple example](https://docs.julialang.org/en/stable/manual/networking-and-streams/#a-simple-tcp-example) of client/server for details. Second thought is that this protocol is similar to WebSockets, because of two directional (server -> client, client -> server) requests. [Here](https://github.com/tmptrash/jevo/tree/master/src/net) you can find implementation of [server](https://github.com/tmptrash/jevo/blob/master/src/net/Server.jl) and [client](https://github.com/tmptrash/jevo/blob/master/src/net/Client.jl), which do main job.
 
 Let's take a look on server. It should be created first, before any client try to connect. For this `Server.create()` method should be used. Let's try this in a julia console ran from jevo folder:
@@ -64,3 +65,5 @@ Server.request(server.socks[1], 124, "Hi, client!")
 ```
 julia> Connection.Command(124,Any["Hi, client!"])
 ```
+
+## Working in fast and slow modes
