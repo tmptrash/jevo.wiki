@@ -43,7 +43,11 @@ julia> Connection.Command(123,Any["Hello server!"])
 ```
 As you may see it's very simple to send request from client to server. Opposite sending is also simple. First, we have to add request handler on client side:
 ```julia
-Event.on(client.observer, Connection.EVENT_BEFORE_RESPONSE, (sock::Base.TCPSocket, cmd::Connection.Command, ans::Connection.Answer) -> println(cmd))
+Event.on(
+  client.observer,
+  Connection.EVENT_BEFORE_RESPONSE,
+  (sock::Base.TCPSocket, cmd::Connection.Command, ans::Connection.Answer) -> println(cmd)
+)
 ```
 After that server may send requests in a same way:
 ```julia
