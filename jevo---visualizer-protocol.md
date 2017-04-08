@@ -8,9 +8,44 @@ include("src\\global\\ImportFolders.jl")
 using Server
 server = Server.create(ip"127.0.0.1", 3030)
 ```
-Here is an output of this command:
+Server works in asynchronous way. It means, that you have to have some external loop, which calls [yield()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yield) or [yieldto()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yieldto) functions to supress server check new requests, answer on existing and so on. Julia console already have this code inside, so it works there from scratch. In jevo we use `Manager.run()` method for such task.
+
+Important note here is that server creation doesn't mean it's running. For run `Server.run()` method should be used. But before we do this, we need to bind requests handler. This handler is used for catching requests sent from client to this server. This is how we may "answer" on such requests on the server side:
+```julia
+using Event
+Event.on(server.observer, Connection.EVENT_BEFORE_RESPONSE, (sock::Base.TCPSocket, cmd::Connection.Command, ans::Connection.Answer) -> println(cmd))
 ```
-INFO: Slow Server created on 127.0.0.1:3030
-Server.ServerConnection(Task[],TCPSocket[],...)
+EVENT_BEFORE_RESPONSE constant meant reaction before server will answer to client. Connection.Command type contains request(command) unique id(Command.fn) and sent arguments(Command.args). Okay, our server is ready to answer. Let's run it:
+```julia
+Server.run(server)
 ```
-Server works in asynchronous way. It means, that you have to have some external loop, which calls [yield()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yield) or [yieldto()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yieldto) functions to supress server check new requests answer on existing and so on.
+Starting from this moment clients may connect to this server using 127.0.0.1 host and port 3030. Okay, we need to create a client using another julia console terminal:
+```julia
+include("src\\global\\ImportFolders.jl")
+using Client
+client = Client.create(ip"127.0.0.1", 3030)
+```
+We don't need to run the client, because it doesn't require a loop with `yield()` calls or something similar to server. After creation requests may be ran. Let's take a look on client's `request()` method declaration:
+```julia
+function request(con::Client.ClientConnection, fn::Int, args...)
+```
+`fn` means "unique remote function id". args - are custom request arguments. So, we are ready to send a request to server:
+```julia
+Client.request(client, 123, "Hello server!")
+```
+Here is server's console output:
+```
+julia> Connection.Command(123,Any["Hello server!"])
+```
+As you may see it's very simple to send request from client to server. Opposite sending is also simple. First, we have to add request handler on client side:
+```julia
+Event.on(client.observer, Connection.EVENT_BEFORE_RESPONSE, (sock::Base.TCPSocket, cmd::Connection.Command, ans::Connection.Answer) -> println(cmd))
+```
+After that server may send requests in a same way:
+```julia
+Server.request(server.socks[1], 124, "Hi, client!")
+```
+Here is an output of client:
+```
+Connection.Command(124,Any["Hi, client!"])
+```
