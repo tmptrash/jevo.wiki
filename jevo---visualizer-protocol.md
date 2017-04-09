@@ -107,7 +107,7 @@ const _api = DataType[
     Float64, Void                              # 19
   ]
 ```
-Memorize these constants we will back to them later... `slow` mode works in a slow mode, but it very simple to use. You may transfer any type of data, predefined or your own. By default jevo uses `slow` mode. If you need to swith it, you have to set additional parameter in `Server.create()` or `Client.create()` method and use another `request()` function. Let's create `fast` server in a separate julia terminal:
+These constants define special data types or data type lists for sending through our client\server protocol. Memorize these constants we will back to them later... `slow` mode works in a slow mode, but it very simple to use. You may transfer any type of data, predefined or your own. By default jevo uses `slow` mode. If you need to swith it, you have to set additional parameter in `Server.create()` or `Client.create()` method and use another `request()` function. Let's create `fast` server in a separate julia terminal:
 ```julia
 # server side 
 include("src\\global\\ImportFolders.jl")
@@ -128,7 +128,8 @@ include("src\\global\\ImportFolders.jl")
 using Client
 # true means "fast" mode
 client = Client.create(ip"127.0.0.1", 3030, true)
-# sends request to the server in "fast" mode
+# sends request to the server in "fast" mode. Put one UInt64
+# number to the request
 Client.request(client, FastApi.API_UINT64, UInt(123))
 ```
 `FastApi.API_UINT64` constant sets concrete type of sending data - one UInt64 type. If you need to send other type or list of types you have to use other constants. See [FastApi.jl](https://github.com/tmptrash/jevo/blob/crossover/src/net/FastApi.jl) `API_XXX` constants for details.
