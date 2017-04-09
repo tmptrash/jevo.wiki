@@ -135,4 +135,22 @@ Client.request(client, FastApi.API_UINT64, UInt(123))
 `FastApi.API_UINT64` constant sets concrete type of sending data - one UInt64 type. If you need to send other type or list of types you have to use other constants. See [FastApi.jl](https://github.com/tmptrash/jevo/blob/crossover/src/net/FastApi.jl) `API_XXX` constants for details.
 
 ## Visualizer protocol
-Vusualizer application and jevo server use both `fast` and `slow` modes for communication. `slow` mode is used for transferring region of the jevo world. `fast` mode is used for sending diffs between region and and latest world changes on it. 
+Vusualizer application and jevo server use both `fast` and `slow` modes for communication. `slow` mode is used for transferring region of the jevo world. `fast` mode is used for sending diffs between region and and latest world changes on it. First, client have to create two instances in different modes:
+```julia
+# visualizer side
+local cfg::Config.ConfigData = Config.create()
+client = Client.create(cfg.conServerIp, cfg.conServerPort)
+fastClient = Client.create(cfg.conServerIp, cfg.conFastServerPort, true)
+```
+Next, we have to add all required event handlers:
+```julia
+# visualizer side
+function _onDot(sock::Base.TCPSocket, data::Array{Any, 1}, ans::Connection.Answer)
+  println(data)
+end
+function _onRegion(ans::Connection.Answer)
+  println(ans.data)
+end
+Event.on(client.observer, Connection.EVENT_AFTER_REQUEST, _onRegion)
+Event.on(fastClient.observer, Connection.EVENT_BEFORE_RESPONSE, _onDot)
+```
