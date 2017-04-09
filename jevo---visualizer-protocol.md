@@ -147,7 +147,28 @@ Vusualizer application and jevo server use both `fast` and `slow` modes for comm
 7. requests to client in "fast" mode   --->  ...
    with world diffs
 ```
-
+The region in transferred in special type `RpcApi.Region`:
+```julia
+  type Org
+    offs::UInt8
+    id::UInt32
+    color::UInt16 # only 65536 colors are supported now
+    age::UInt16
+  end
+  type Block
+    energy::Array{UInt8, 1}
+    orgs::Array{Org, 1}
+  end
+  type Region
+    xBlocks::UInt8
+    yBlocks::UInt8
+    width::UInt16
+    height::UInt16
+    blocks::Array{Block, 1}
+    ips::Float64
+  end
+```
+The algorithm of how we collect data for region is a little bit complicated. Please see [description for getRegion() function](https://github.com/tmptrash/jevo/blob/export_to_json/src/manager/ManagerRpc.jl) for details.
 ```julia
 # visualizer side
 local cfg::Config.ConfigData = Config.create()
