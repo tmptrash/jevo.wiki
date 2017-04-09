@@ -189,6 +189,10 @@ function _onRegion(ans::Connection.Answer)
 end
 Event.on(client.observer, Connection.EVENT_AFTER_REQUEST, _onRegion)
 Event.on(fastClient.observer, Connection.EVENT_BEFORE_RESPONSE, _onDot)
+```
+The last thing is to run communication between visualizer and jeco server:
+```julia
+# visualizer side
 # asks jevo for the region
 Client.request(client, RpcApi.RPC_SET_WORLD_STREAMING)
 ```
