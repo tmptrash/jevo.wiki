@@ -14,7 +14,7 @@ after-request                before-response
     args::Array{Any, 1} # custom request parameters
   end
 ```
-`before-response` handler may be used for handling the request and creating the answer. If answer type will not be filled, then it will not be created. Answering works with `Connection.Answer` type:
+`before-response` handler may be used for handling the request and creating the answer. If answer type will not be filled, then it will not be sent. Answering works with `Connection.Answer` type:
 ```julia
   type Answer
     id::Int   # unique request id
