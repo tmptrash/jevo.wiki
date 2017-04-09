@@ -7,7 +7,14 @@ First, i have to mention that it's based on simple [TCP](https://en.wikipedia.or
 after-request                before-response
    handler                      handler
 ```
-[Here](https://github.com/tmptrash/jevo/tree/master/src/net) you can find implementation of [server](https://github.com/tmptrash/jevo/blob/master/src/net/Server.jl) and [client](https://github.com/tmptrash/jevo/blob/master/src/net/Client.jl), which do main job.
+"after-request" handler may be used for filling up arguments array of request. These arguments will be sent to the client in request using special Connection.Command type:
+```julia
+  type Command
+    fn::Int             # unique remote function id
+    args::Array{Any, 1} # custom request parameters
+  end
+```
+[Here](https://github.com/tmptrash/jevo/tree/master/src/net) you can find implementation of [server](https://github.com/tmptrash/jevo/blob/master/src/net/Server.jl) and [client](https://github.com/tmptrash/jevo/blob/master/src/net/Client.jl), which do this.
 
 Let's take a look on server. It should be created first, before any client try to connect. For this `Server.create()` method should be used. Let's try this in a julia console ran from jevo folder:
 ```julia
