@@ -121,11 +121,11 @@ Event.on(
 )
 Server.run(server)
 ```
-In example above we have created server in `fast` mode on localhostoport3030
+In example above we have created server in `fast` mode on localhost on port 3030. Let's create client:
 ```julia
 # client side
 include("src\\global\\ImportFolders.jl")
 using Client
 client = Client.create(ip"127.0.0.1", 3030, true)
-Client.request(client, FastApi.API_UINT64, UInt(123))
+Client.request(client, FastApi.API_UINT64, UInt(123)) # sends request to the server
 ```
