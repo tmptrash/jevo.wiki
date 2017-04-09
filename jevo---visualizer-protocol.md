@@ -30,7 +30,7 @@ include("src\\global\\ImportFolders.jl")
 using Server
 server = Server.create(ip"127.0.0.1", 3030)
 ```
-Server works in asynchronous way. It means, that you have to have some external code, which calls [yield()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yield) or/and [yieldto()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yieldto) functions to ask server check new requests, answer existing and so on. Julia console already have this external code embedded. This is why our example works ina console from the scratch. In jevo we use `Manager.run()` as this "external code".
+Server works in asynchronous way. It means, that you have to have some external code, which calls [yield()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yield) or/and [yieldto()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yieldto) functions to ask server check new requests, answer existing and so on. It also means that you may send requests in asynchronous way one by one without waiting of responses. Julia console already have this external code embedded. This is why our example works ina console from the scratch. In jevo we use `Manager.run()` as this "external code".
 
 Important note here is that server creation doesn't mean it's running. For run `Server.run()` method should be used. But before we do this, we need to bind requests handler. This handler is used for catching requests sent from client to this server. This is how we may "answer" on such requests on the server side or just do something if request appears:
 ```julia
@@ -133,3 +133,5 @@ client = Client.create(ip"127.0.0.1", 3030, true)
 Client.request(client, FastApi.API_UINT64, UInt(123))
 ```
 `FastApi.API_UINT64` constant sets concrete type of sending data - one UInt64 type. If you need to send other type or list of types you have to use other constants. See [FastApi.jl](https://github.com/tmptrash/jevo/blob/crossover/src/net/FastApi.jl) `API_XXX` constants for details.
+
+## Visualizer protocol
