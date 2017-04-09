@@ -7,14 +7,14 @@ First, i have to mention that it's based on simple [TCP](https://en.wikipedia.or
 after-request                before-response
    handler                      handler
 ```
-`after-request` handler may be used for filling up arguments array of request. These arguments will be sent to the client in request using special Connection.Command type:
+`after-request` handler may be used for filling up arguments array of request. These arguments will be sent to the client in request using special `Connection.Command` type:
 ```julia
   type Command
     fn::Int             # unique request id
     args::Array{Any, 1} # custom request parameters
   end
 ```
-`before-response` handler may be used for handling the request and creating the answer. If answer type will not be filled, then answer will not be created. Answering works with Connection.Answer type:
+`before-response` handler may be used for handling the request and creating the answer. If answer type will not be filled, then answer will not be created. Answering works with `Connection.Answer` type:
 ```julia
   type Answer
     id::Int   # unique request id
