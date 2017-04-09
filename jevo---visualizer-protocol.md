@@ -107,7 +107,15 @@ const _api = DataType[
     Float64, Void                              # 19
   ]
 ```
-Memorize these constants we will back to them later... `slow` mode works in a slow mode, but it very simple to use. You may transfer any type of data, predefined or your own. By default jevo uses `slow` mode. If you need to swith it, you have to set additional parameter in `Server.create()` or `Client.create()` method and use another `request()` function. Let's see:
+Memorize these constants we will back to them later... `slow` mode works in a slow mode, but it very simple to use. You may transfer any type of data, predefined or your own. By default jevo uses `slow` mode. If you need to swith it, you have to set additional parameter in `Server.create()` or `Client.create()` method and use another `request()` function. Let's create `fast` server in a separate julia terminal:
 ```julia
-
+include("src\\global\\ImportFolders.jl")
+using Server
+using Event
+server = Server.create(ip"127.0.0.1", 3030, true) # true means "fast" mode
+Event.on(
+  server.observer,
+  Connection.EVENT_BEFORE_RESPONSE,
+  (sock::Base.TCPSocket, data::Array{Any, 1}, ans::Connection.Answer) -> println(data)
+)
 ```
