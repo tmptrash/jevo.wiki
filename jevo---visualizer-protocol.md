@@ -87,4 +87,23 @@ julia> Connection.Command(124,Any["Hi, client!"])
 ```
 
 ## Working in fast and slow modes
-Okay, now you know that
+Okay, now you know how to work with requests. Let's discuss their modes. There are two of them available: `fast` and `slow`. These modes mean transfer differences and simplicity level. `fast` works very fast, but it uses special predefined data structure (see [FastApi.jl](https://github.com/tmptrash/jevo/blob/crossover/src/net/FastApi.jl) for details):
+```julia
+const API_UINT64        = UInt8(1)
+const API_ASCIISTRING   = UInt8(3)
+const API_UINT8         = UInt8(5)
+const API_UINT16        = UInt8(7)
+const API_DOT_COLOR     = UInt8(9)
+const API_ORG_COLOR     = UInt8(13)
+const API_FLOAT64       = UInt8(19)
+...
+const _api = DataType[
+    UInt64, Void,                              # 1
+    String, Void,                              # 3
+    UInt8, Void,                               # 5
+    UInt16, Void,                              # 7
+    UInt16, UInt16, UInt16, Void,              # 9  x, y, color
+    UInt16, UInt16, UInt16, UInt, UInt8, Void, # 13 x, y, dir|color, orgId, infoBits
+    Float64, Void                              # 19
+  ]
+```
