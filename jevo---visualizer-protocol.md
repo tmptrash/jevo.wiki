@@ -135,3 +135,4 @@ Client.request(client, FastApi.API_UINT64, UInt(123))
 `FastApi.API_UINT64` constant sets concrete type of sending data - one UInt64 type. If you need to send other type or list of types you have to use other constants. See [FastApi.jl](https://github.com/tmptrash/jevo/blob/crossover/src/net/FastApi.jl) `API_XXX` constants for details.
 
 ## Visualizer protocol
+Vusualizer application and jevo server use both `fast` and `slow` modes for communication. `slow` mode is used for transferring region of the jevo world. `fast` mode is used for sending diffs between region and and latest world changes on it. 
