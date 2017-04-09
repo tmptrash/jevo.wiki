@@ -121,7 +121,7 @@ Event.on(
 )
 Server.run(server)
 ```
-In example above we have created serveri`fast`mode
+In example above we have created server in `fast` mode on localhostoport3030
 ```julia
 # client side
 include("src\\global\\ImportFolders.jl")
