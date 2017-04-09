@@ -126,7 +126,9 @@ In example above we have created server in `fast` mode on localhost on port 3030
 # client side
 include("src\\global\\ImportFolders.jl")
 using Client
-client = Client.create(ip"127.0.0.1", 3030, true) # true means "fast" mode
-Client.request(client, FastApi.API_UINT64, UInt(123)) # sends request to the server in "fast" mode
+# true means "fast" mode
+client = Client.create(ip"127.0.0.1", 3030, true)
+# sends request to the server in "fast" mode
+Client.request(client, FastApi.API_UINT64, UInt(123))
 ```
 `FastApi.API_UINT64` constant sets concrete type of sending data - one UInt64 type. If you need to send other type or list of types you have to use other constants. See [FastApi.jl](https://github.com/tmptrash/jevo/blob/crossover/src/net/FastApi.jl) `API_XXX` constants for details.
