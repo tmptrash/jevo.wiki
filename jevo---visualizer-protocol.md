@@ -179,11 +179,17 @@ Next, we have to add all required event handlers:
 ```julia
 # visualizer side
 function _onDot(sock::Base.TCPSocket, data::Array{Any, 1}, ans::Connection.Answer)
-  println(data)
+  # draw the dot of organism or energy
 end
 function _onRegion(ans::Connection.Answer)
-  println(ans.data)
+  # draw all dots of organisms or energy
+  # ...
+  # Asks server to start send diffs
+  Client.request(rd.poolingCon, UInt8(FastApi.API_UINT8), UInt8(0))
 end
 Event.on(client.observer, Connection.EVENT_AFTER_REQUEST, _onRegion)
 Event.on(fastClient.observer, Connection.EVENT_BEFORE_RESPONSE, _onDot)
+# asks jevo for the region
+Client.request(client, RpcApi.RPC_SET_WORLD_STREAMING)
 ```
+See [_onRegion()](https://github.com/tmptrash/jevo/blob/export_to_json/src/visual/RemoteWorldRT.jl) function for details of drawing obtained region.
