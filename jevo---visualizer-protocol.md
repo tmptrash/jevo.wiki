@@ -135,7 +135,19 @@ Client.request(client, FastApi.API_UINT64, UInt(123))
 `FastApi.API_UINT64` constant sets concrete type of sending data - one UInt64 type. If you need to send other type or list of types you have to use other constants. See [FastApi.jl](https://github.com/tmptrash/jevo/blob/crossover/src/net/FastApi.jl) `API_XXX` constants for details.
 
 ## Visualizer protocol
-Vusualizer application and jevo server use both `fast` and `slow` modes for communication. `slow` mode is used for transferring region of the jevo world. `fast` mode is used for sending diffs between region and and latest world changes on it. First, client have to create two instances in different modes:
+Vusualizer application and jevo server use both `fast` and `slow` modes for communication. `slow` mode is used for transferring region of the jevo world. `fast` mode is used for sending diffs between region and and latest world changes. First, client have to create two instances in different modes. Data flow is the following:
+```
+   jevo Server                               Visualizer client
+1. "slow" and "fast" servers creation
+2. servers run
+3.                                           "slow" and "fast" clients creation
+4.                                     <---  region request in "slow" mode
+5. region answer in "slow" mode        --->  draw the region
+6.                                     <---  streaming mode request in "fast" mode
+7. requests to client in "fast" mode   --->  ...
+   with world diffs
+```
+
 ```julia
 # visualizer side
 local cfg::Config.ConfigData = Config.create()
