@@ -30,9 +30,9 @@ include("src\\global\\ImportFolders.jl")
 using Server
 server = Server.create(ip"127.0.0.1", 3030)
 ```
-Server works in asynchronous way. It means, that you have to have some external loop, which calls [yield()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yield) or [yieldto()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yieldto) functions to ask server check new requests, answer on existing and so on. Julia console already have this code inside. This is why this code works there from scratch there. In jevo we use `Manager.run()` method for such task.
+Server works in asynchronous way. It means, that you have to have some external code, which calls [yield()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yield) or/and [yieldto()](https://docs.julialang.org/en/stable/stdlib/parallel/?highlight=yield#Base.yieldto) functions to ask server check new requests, answer existing and so on. Julia console already have this external code embedded. This is why our example works ina console from the scratch. In jevo we use `Manager.run()` as this "external code".
 
-Important note here is that server creation doesn't mean it's running. For run `Server.run()` method should be used. But before we do this, we need to bind requests handler. This handler is used for catching requests sent from client to this server. This is how we may "answer" on such requests on the server side:
+Important note here is that server creation doesn't mean it's running. For run `Server.run()` method should be used. But before we do this, we need to bind requests handler. This handler is used for catching requests sent from client to this server. This is how we may "answer" on such requests on the server side or just do something if request appears:
 ```julia
 # server side
 using Event
@@ -54,11 +54,11 @@ include("src\\global\\ImportFolders.jl")
 using Client
 client = Client.create(ip"127.0.0.1", 3030)
 ```
-We don't need to run the client, because it doesn't require a loop with `yield()` calls or something similar to server. After creation requests may be ran. Let's take a look on client's `request()` method declaration:
+We don't need to run the client, because it doesn't require some external code with `yield()/yieldto()` calls. After creation requests may be ran. Let's take a look on client's `request()` method declaration:
 ```julia
 function request(con::Client.ClientConnection, fn::Int, args...)
 ```
-`fn` means "unique remote function id". args - are custom request arguments. So, we are ready to send a request to server:
+`fn` means "unique remote request id". args - are custom request arguments. So, we are ready to send a request to server:
 ```julia
 # client side
 Client.request(client, 123, "Hello server!")
@@ -87,3 +87,4 @@ julia> Connection.Command(124,Any["Hi, client!"])
 ```
 
 ## Working in fast and slow modes
+Okay, now you know that
