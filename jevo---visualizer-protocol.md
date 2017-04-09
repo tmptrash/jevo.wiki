@@ -1,17 +1,24 @@
 > This document describes network protocol between jevo (server) and visualizer (client) applications. It helps developers write their own visualizer...
 
 ## Seding requests from client to server and back
-First, i have to mention that it's based on simple [TCP](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) protocol and uses [Julia streams](https://docs.julialang.org/en/stable/manual/networking-and-streams/) inside. Take a look on [this simple example](https://docs.julialang.org/en/stable/manual/networking-and-streams/#a-simple-tcp-example) of client/server for details. Second thought is that this protocol is similar to WebSockets, because of two directional (server -> client, client -> server) requests. Generally speaking you may imagine one `request()` function, which is implemented on both sides (client and server). Sending request from, for example server to client, they both may bind their functions to events like "before-response" and "after-request". "before-response" event is fired before client (or server) send a response to server (or client). "after-request" event is fired after client (or server) received and answer from server (or client). Let's create simple example of this behavior. In our example server sends a request to the client:
+First, i have to mention that it's based on simple [TCP](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) protocol and uses [Julia streams](https://docs.julialang.org/en/stable/manual/networking-and-streams/) inside. Take a look on [this simple example](https://docs.julialang.org/en/stable/manual/networking-and-streams/#a-simple-tcp-example) of client/server for details. Second thought is that this protocol is similar to WebSockets, because of two directional (server -> client, client -> server) requests. Generally speaking you may imagine one `request()` function, which is implemented on both sides (client and server). Sending request from, for example server to client, they both may bind their functions to events like `before-response` and `after-request`. `before-response` event is fired before client (or server) send a response to server (or client). `after-request` event is fired after client (or server) received and answer from server (or client). Let's create simple example of this behavior. In our example server sends a request to the client:
 ```
    server --------request------> client
 after-request                before-response
    handler                      handler
 ```
-"after-request" handler may be used for filling up arguments array of request. These arguments will be sent to the client in request using special Connection.Command type:
+`after-request` handler may be used for filling up arguments array of request. These arguments will be sent to the client in request using special Connection.Command type:
 ```julia
   type Command
-    fn::Int             # unique remote function id
+    fn::Int             # unique request id
     args::Array{Any, 1} # custom request parameters
+  end
+```
+`before-response` handler may be used for handling the request and creating the answer. If answer type will not be filled, then answer will not be created. Answering works with Connection.Answer type:
+```julia
+  type Answer
+    id::Int   # unique request id
+    data::Any # answer data
   end
 ```
 [Here](https://github.com/tmptrash/jevo/tree/master/src/net) you can find implementation of [server](https://github.com/tmptrash/jevo/blob/master/src/net/Server.jl) and [client](https://github.com/tmptrash/jevo/blob/master/src/net/Client.jl), which do this.
