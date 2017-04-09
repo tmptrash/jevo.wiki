@@ -107,3 +107,7 @@ const _api = DataType[
     Float64, Void                              # 19
   ]
 ```
+Memorize these constants we will back to them later... `slow` mode works in a slow mode, but it very simple to use. You may transfer any type of data, predefined or your own. By default jevo uses `slow` mode. If you need to swith it, you have to set additional parameter in `Server.create()` or `Client.create()` method and use another `request()` function. Let's see:
+```julia
+
+```
